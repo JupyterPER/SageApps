@@ -99,6 +99,7 @@ from sigfig import round as sigfig_round
 @wraps(sigfig_round)
 def sfround(*args, **kwargs):
     kwargs.setdefault("cutoff", 99)
+    kwargs.setdefault("warn", False)
     return sigfig_round(*args, **kwargs)
 
 def budget(gvel, gnames, notation='', transpose=True):
