@@ -33,7 +33,10 @@ import weakref
 from fractions import Fraction
 
 import metrolopy
-from metrolopy._unit import _CompositeUnit
+try:
+    from metrolopy._unit import _CompositeUnit
+except ModuleNotFoundError:
+    from metrolopy.unit import _CompositeUnit
 
 # Use Sage types only inside a running Sage session; importing Sage here
 # would have side effects in plain Python (e.g. it switches the mpmath backend).
