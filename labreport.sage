@@ -5,6 +5,7 @@ import numpy as np
 import pandas as pd
 
 import metrolopy as uc
+load('https://raw.githubusercontent.com/JupyterPER/SageMathApplications/main/metrolopy_compat.py')
 import sigfig as sf
 import sys
 import os
