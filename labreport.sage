@@ -180,7 +180,7 @@ def budget(gvel, gnames, notation='', transpose=True):
     db = table.df.astype(float, errors='ignore')
 
     if 'Unit' not in db.columns:
-        db.insert(1, 'Unit', Unit)
+        db.insert(int(1), 'Unit', Unit)
 
 
     # ---------------------------------------------------------
