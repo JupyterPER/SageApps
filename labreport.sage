@@ -115,8 +115,14 @@ def budget(gvel, gnames, notation='', transpose=True):
             return "0.0"
 
         # Rounding itself is done by sfround
-        y = float(sfround(x, sigfigs=2))
-
+        with warnings.catch_warnings():
+            warnings.filterwarnings(
+                "ignore",
+                message=r"2 significant figures requested from number with only 1 significant figures",
+                category=UserWarning
+            )
+            y = float(sfround(x, sigfigs=2))
+        
         exponent = int(np.floor(np.log10(abs(y))))
 
         # Scientific notation for very small / large values
